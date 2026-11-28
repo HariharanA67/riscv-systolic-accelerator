@@ -23,9 +23,9 @@ A serial-I/O wrapper is also provided for a small FPGA pin count.
 
 #### PicoRV32 core and SoC
 - `rtl/soc_mini.v` + `rtl/accel_mmio.v`: PicoRV32 SoC with the accelerator at 0x8000_0000. `ENABLE_MUL` defaults to 1.
-- Shift-and-add firmware (`tb_soc_sw`): seeds 1–100 × modes 0–3, 400/400 PASS, all 16 outputs checked. Re-run this session; per-mode cycle ranges match the Performance table.
+- Shift-and-add firmware (`tb_soc_sw`): seeds 1–100 × modes 0–3, 400/400 PASS, all 16 outputs checked. Re-run this session; per-mode cycle ranges match the Performance table. Per-run results: `sim/build_sweep_sw/results.csv`, columns `seed,mode,status,done_cycle`.
 - Other firmware testbenches (`tb_soc_opt`, `tb_soc_c`, `tb_soc_swmul`): from earlier commits, not re-run this session. The full-SoC wrappers `tb_soc_fit` (1,327 cycles) and `tb_soc_fit_c` (1,512 cycles) were re-run for seed 7.
-- Wait-state test (`sim/tb_wait_check.v`, stall wrapper in `sim/test_wrappers/`, not `rtl/`): 39 words checked against `expect_arith_add_0.txt`. Inputs come from `python3 sim/gen_families.py`. Baseline (`vvp tb_wait_check +stall=0`, seed 42): 1,089 cycles, 0 errors. Stalled (`vvp tb_wait_check +stall=1 +seed=1344985883`): 1,219 cycles, 377 stall cycles, 0 errors. Both pass; this session's runs used the clone's copy of these inputs. The stall wrapper is a test-only copy of `soc_mini` and is not part of the RTL.
+- Wait-state test (`sim/tb_wait_check.v`, stall wrapper in `sim/test_wrappers/`, not `rtl/`): 39 words checked against `expect_arith_add_0.txt`. Inputs come from `python3 sim/gen_families.py`. Baseline (`vvp tb_wait_check +stall=0`, seed 42): 1,089 cycles, 0 errors. Stalled (`vvp tb_wait_check +stall=1 +seed=1344985883`): 1,219 cycles, 377 stall cycles, 0 errors. Both pass. The stall wrapper is a test-only copy of `soc_mini` and is not part of the RTL.
 
 - ISA: (1) 30 family programs via `bash sim/run_families.sh` (871 checks, 0 wrong); (2) 13 ISA chunks from `sim/gen_isa_split.py` (1,045 checks, 0 wrong). The two sets are not summed.
 
