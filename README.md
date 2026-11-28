@@ -47,7 +47,7 @@ Cycle ratios from these measurements (whole-program, includes CPU copying A, B, 
 
 ### Synthesis and place-and-route (Yosys + nextpnr-ecp5, LFE5U-45F, 25 MHz target)
 - `systolic_top` (LFE5U-45F, CABGA381): post-route fmax 52.85 MHz at 25 MHz target (`synth/pnr.log`, timing report after routing; pre-route estimate 50.32 MHz). Place-and-route estimate only, not measured on hardware. Wrapper only, not the full SoC.
-- `soc_fit` (full SoC: PicoRV32 + 4 KB RAM + accelerator, LFE5U-45F, CABGA381): post-route fmax 53.22 MHz at 25 MHz target (`synth/pnr_soc.log`, timing report after routing; pre-route estimate 53.98 MHz). Yosys: 3321 LUT4, 1868 TRELLIS_FF, 16 MULT18X18D, 2 DP16KD. Place-and-route estimate only, not measured on hardware.
+- `soc_fit` (full SoC: PicoRV32 + 4 KB RAM + accelerator, LFE5U-45F, CABGA381): post-route fmax 53.22 MHz at 25 MHz target (`synth/pnr_soc.log`, timing report after routing; pre-route estimate 53.98 MHz). Yosys pre-pack: 3321 LUT4 (`synth/synth_soc.log`); after place-and-route: 4779 TRELLIS_COMB, 1868 TRELLIS_FF, 16 of 72 MULT18X18D, 2 of 108 DP16KD (`synth/pnr_soc.log`). Place-and-route estimate only, not measured on hardware.
 
 ## Not done
 - No hardware run. `constraints/ulx3s_systolic.lpf`, `constraints/pin_map.csv`, and `constraints/soc_fit.lpf` are reference material; pin mapping is not verified against a board.
