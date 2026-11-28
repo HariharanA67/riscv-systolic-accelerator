@@ -46,8 +46,8 @@ Sweep: seeds 1-100 x modes 0-3 (mode 0 seeded random, 1 all -128, 2 all 127, 3 A
 Cycle ratios from these measurements (whole-program, includes CPU copying A, B, and C; the rows are different programs, so these are not controlled speedup comparisons): optimized accelerator vs. shift-and-add software 16.7x-24.3x; optimized accelerator vs. hardware-MUL software 4.1x; compiled-C accelerator vs. hardware-MUL software 3.6x. Simulation only.
 
 ### Synthesis and place-and-route (Yosys + nextpnr-ecp5, LFE5U-45F, 25 MHz target)
-- `systolic_top` (LFE5U-45F, CABGA381): fmax 50.32 MHz at 25 MHz target (lowest value, `synth/pnr.log`). Place-and-route estimate only, not measured on hardware. Wrapper only, not the full SoC.
-- `soc_fit` (full SoC: PicoRV32 + 4 KB RAM + accelerator, LFE5U-45F, CABGA381): fmax 53.22 MHz at 25 MHz target (lowest value, `synth/pnr_soc.log`). Yosys: 3321 LUT4, 1868 TRELLIS_FF, 16 MULT18X18D, 2 DP16KD. Place-and-route estimate only, not measured on hardware.
+- `systolic_top` (LFE5U-45F, CABGA381): post-route fmax 52.85 MHz at 25 MHz target (`synth/pnr.log`, timing report after routing; pre-route estimate 50.32 MHz). Place-and-route estimate only, not measured on hardware. Wrapper only, not the full SoC.
+- `soc_fit` (full SoC: PicoRV32 + 4 KB RAM + accelerator, LFE5U-45F, CABGA381): post-route fmax 53.22 MHz at 25 MHz target (`synth/pnr_soc.log`, timing report after routing; pre-route estimate 53.98 MHz). Yosys: 3321 LUT4, 1868 TRELLIS_FF, 16 MULT18X18D, 2 DP16KD. Place-and-route estimate only, not measured on hardware.
 
 ## Not done
 - No hardware run. `constraints/ulx3s_systolic.lpf`, `constraints/pin_map.csv`, and `constraints/soc_fit.lpf` are reference material; pin mapping is not verified against a board.
