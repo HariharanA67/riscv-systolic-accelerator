@@ -8,7 +8,7 @@
 | Systolic Wrapper | `vvp tb_systolic_top` | SYSTOLIC TOP PASSED (6 serial runs) | 6 ✓ |
 | SoC C Firmware (matmul accelerated) | `vvp tb_soc_c` | C FIRMWARE PASSED: compiled C drove accelerator, C verified (16 C writes) after **1534 cycles** | 16 ✓ |
 | SoC Software (shift-and-add) | `vvp tb_soc_sw` | SW FIRMWARE PASSED: C verified on 100 seeds + 3 extreme modes | 16 ✓ per run |
-| SoC Software with Hardware MUL | `vvp tb_soc_swmul` | (pending: requires soc_mini_mul module) | — |
+| SoC Software with Hardware MUL | `vvp tb_soc_swmul` | 5,382 cycles (carried over from an earlier commit; not re-run this session; uses `soc_mini`, not `soc_mini_mul`) | — |
 
 ## Performance Comparison
 
