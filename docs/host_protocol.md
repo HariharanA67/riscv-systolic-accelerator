@@ -11,10 +11,10 @@
 
 ## Sequence for one matrix multiply
 1. Assert rst for at least one clock (once at power-up; optional between runs).
-2. Send 256 bits in LOAD: 128 bits of A, then 128 bits of B, each MSB first. Hold shift_en high for one clock per bit.
+2. Send 256 bits in LOAD: 128 bits of A, then 128 bits of B. Elements go in row-major order (A[0][0] first, B[3][3] last), and each element's MSB is sent first. Hold shift_en high for one clock per bit. The first bit sent is the MSB of A[0][0], and the last bit sent is the LSB of B[3][3].
 3. Pulse start for one clock. Accepted only after all 256 bits are in.
 4. Wait for done to go high.
-5. Read 512 bits of C. Sample dout, then give one rising edge on shift_en (low, high, low). Repeat 512 times, MSB first. C element e is at bits [e*32 +: 32], row-major.
+5. Read 512 bits of C. Sample dout, then give one rising edge on shift_en (low, high, low). Repeat 512 times. The first bit out is the MSB of C[0][0], and the stream continues in row-major order, ending with the LSB of C[3][3].
 6. After the 512th bit, the wrapper returns to LOAD.
 
 ## Host rules
