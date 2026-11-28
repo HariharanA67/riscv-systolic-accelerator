@@ -46,6 +46,8 @@ Sweep: seeds 1-100 x modes 0-3 (mode 0 seeded random, 1 all -128, 2 all 127, 3 A
 Cycle ratios from these measurements (whole-program, includes CPU copying A, B, and C; the rows are different programs, so these are not controlled speedup comparisons): optimized accelerator vs. shift-and-add software 16.7x-24.3x; optimized accelerator vs. hardware-MUL software 4.1x; compiled-C accelerator vs. hardware-MUL software 3.6x. Simulation only.
 
 ### Synthesis and place-and-route (Yosys + nextpnr-ecp5, LFE5U-45F, 25 MHz target)
+- The `.log` files are generated locally by `synth/` scripts and are not committed. The lines these numbers come from are quoted in `synth/fmax_summary.md`.
+- Earlier commit messages cite 49 MHz; no log supports that figure. The post-route numbers below are the current results.
 - `systolic_top` (LFE5U-45F, CABGA381): post-route fmax 52.85 MHz at 25 MHz target (`synth/pnr.log`, timing report after routing; pre-route estimate 50.32 MHz). Place-and-route estimate only, not measured on hardware. Wrapper only, not the full SoC.
 - `soc_fit` (full SoC: PicoRV32 + 4 KB RAM + accelerator, LFE5U-45F, CABGA381): post-route fmax 53.22 MHz at 25 MHz target (`synth/pnr_soc.log`, timing report after routing; pre-route estimate 53.98 MHz). Yosys pre-pack: 3321 LUT4 (`synth/synth_soc.log`); after place-and-route: 4779 TRELLIS_COMB, 1868 TRELLIS_FF, 16 of 72 MULT18X18D, 2 of 108 DP16KD (`synth/pnr_soc.log`). Place-and-route estimate only, not measured on hardware.
 
