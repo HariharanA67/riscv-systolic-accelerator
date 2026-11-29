@@ -19,6 +19,8 @@ Reproduce: `grep -n "Max frequency\|Routing complete\|TRELLIS_FF" synth/pnr.log`
 
 ## Full SoC `soc_fit` (`synth/pnr_soc.log`, `synth/synth_soc.log`)
 
+**Not reproduced by `synth/run_soc.sh` (this session):** that script gave post-route 54.73 MHz and pre-route 51.32 MHz, in `build/soc/pnr.log` (lines 91 and 563). The 53.22 MHz figure below comes from the earlier flow that wrote `pnr_soc.log`, and that flow is not identified in the repo.
+
 Pre-route (after `SA placement`), line 100:
     Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 53.98 MHz (PASS at 25.00 MHz)
 
@@ -34,7 +36,9 @@ Utilisation after place-and-route:
 Yosys pre-pack, `synth/synth_soc.log` line 5095:
     3321 LUT4
 
-Reproduce: `grep -n "Max frequency\|Routing complete\|TRELLIS_FF\|TRELLIS_COMB\|MULT18X18D\|DP16KD" synth/pnr_soc.log` and `grep -n "LUT4" synth/synth_soc.log | tail -3`
+Reproduce the re-run: `bash synth/run_soc.sh` and `grep -n "Max frequency" build/soc/pnr.log`.
+
+Reproduce the quoted log: `grep -n "Max frequency\|Routing complete\|TRELLIS_FF\|TRELLIS_COMB\|MULT18X18D\|DP16KD" synth/pnr_soc.log` and `grep -n "LUT4" synth/synth_soc.log | tail -3`
 
 ## Earlier figure not reproduced
 
