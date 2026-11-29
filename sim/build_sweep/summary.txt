@@ -1,0 +1,6 @@
+tb_soc_c: runs=400 passed=400 failed=0 done_cycle min=1512 max=1512
+tb_soc_swmul: runs=400 passed=400 failed=0 done_cycle min=5382 max=5382
+tb_soc_opt: runs=400 passed=400 failed=0 done_cycle min=1327 max=1327
+tb_soc_sw: runs=400 passed=400 failed=0 done_cycle min=22103 max=32238
+tb_soc_fit: runs=400 passed=400 failed=0 done_cycle min=1327 max=1327
+SWEEP COMPLETE

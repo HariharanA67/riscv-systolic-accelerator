@@ -24,7 +24,7 @@ A serial-I/O wrapper is also provided for a small FPGA pin count.
 #### PicoRV32 core and SoC
 - `rtl/soc_mini.v` + `rtl/accel_mmio.v`: PicoRV32 SoC with the accelerator at 0x8000_0000. `ENABLE_MUL` defaults to 1.
 - Shift-and-add firmware (`tb_soc_sw`): seeds 1–100 × modes 0–3, 400/400 PASS, all 16 outputs checked. Re-run this session; per-mode cycle ranges match the Performance table. Per-run results: `sim/build_sweep_sw/results.csv`, columns `seed,mode,status,done_cycle`.
-- Other firmware testbenches (`tb_soc_opt`, `tb_soc_c`, `tb_soc_swmul`): from earlier commits, not re-run this session. The full-SoC wrappers `tb_soc_fit` (1,327 cycles) and `tb_soc_fit_c` (1,512 cycles) were re-run for seed 7.
+- Firmware sweeps re-run this session (`sim/sweep_soc.sh`, seeds 1–100 × modes 0–3, 400/400 PASS each, results in `sim/build_sweep/summary.txt`): `tb_soc_c` fixed at 1,512 cycles; `tb_soc_opt` fixed at 1,327; `tb_soc_swmul` fixed at 5,382; `tb_soc_fit` fixed at 1,327. The full-SoC wrapper `tb_soc_fit_c` (1,512 cycles) was re-run for seed 7.
 - Wait-state test (`sim/tb_wait_check.v`, stall wrapper in `sim/test_wrappers/`, not `rtl/`): 39 words checked against `expect_arith_add_0.txt`. Inputs come from `python3 sim/gen_families.py`. Baseline (`vvp tb_wait_check +stall=0`, seed 42): 1,089 cycles, 0 errors. Stalled (`vvp tb_wait_check +stall=1 +seed=1344985883`): 1,219 cycles, 377 stall cycles, 0 errors. Both pass. The stall wrapper is a test-only copy of `soc_mini` and is not part of the RTL.
 
 - ISA: (1) 30 family programs via `bash sim/run_families.sh` (871 checks, 0 wrong; re-run this session); (2) 13 ISA chunks from `sim/gen_isa_split.py`, run by `sim/run_isa_chunks.sh` (1,045 checks, 0 wrong; re-run this session). The two sets are not summed.
