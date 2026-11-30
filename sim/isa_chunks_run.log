@@ -1,0 +1,15 @@
+FAMILY prog_isa0.hex: 75 checks, 0 wrong
+FAMILY prog_isa1.hex: 75 checks, 0 wrong
+FAMILY prog_isa10.hex: 113 checks, 0 wrong
+FAMILY prog_isa11.hex: 69 checks, 0 wrong
+FAMILY prog_isa12.hex: 30 checks, 0 wrong
+FAMILY prog_isa2.hex: 75 checks, 0 wrong
+FAMILY prog_isa3.hex: 75 checks, 0 wrong
+FAMILY prog_isa4.hex: 75 checks, 0 wrong
+FAMILY prog_isa5.hex: 75 checks, 0 wrong
+FAMILY prog_isa6.hex: 75 checks, 0 wrong
+FAMILY prog_isa7.hex: 82 checks, 0 wrong
+FAMILY prog_isa8.hex: 113 checks, 0 wrong
+FAMILY prog_isa9.hex: 113 checks, 0 wrong
+chunks=13 (expected 13) total_checks=1045 (expected 1045) wrong=0
+RESULT: ALL ISA CHUNK CHECKS PASSED
