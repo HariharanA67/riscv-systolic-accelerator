@@ -1,0 +1,1 @@
+tb_wait stall=1: runs=100 passed=100 failed=0 stall_cycles min=319 max=422
