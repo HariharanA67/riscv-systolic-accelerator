@@ -25,7 +25,8 @@ A serial-I/O wrapper is also provided for a small FPGA pin count.
 - `rtl/soc_mini.v` + `rtl/accel_mmio.v`: PicoRV32 SoC with the accelerator at 0x8000_0000. `ENABLE_MUL` defaults to 1.
 - Shift-and-add firmware (`tb_soc_sw`): seeds 1–100 × modes 0–3, 400 executions passed, all 16 outputs checked. Re-run 2026-11-29. Mode 0 cycle range 22,103–27,515 (seeds 1–100); mode 1 32,238; modes 2 and 3 27,950 and 29,038 (seed 1). Per-run results: `sim/build_sweep_sw/results.csv`, columns `seed,mode,status,done_cycle`.
 - Firmware sweeps re-run 2026-11-29 (`sim/sweep_soc.sh`, seeds 1–100 × modes 0–3, 400 executions passed in each testbench, summary in `sim/build_sweep/summary.txt`): `tb_soc_c` fixed at 1,512 cycles; `tb_soc_opt` fixed at 1,327; `tb_soc_swmul` fixed at 5,382; `tb_soc_fit` fixed at 1,327. The full-SoC wrapper `tb_soc_fit_c` (1,512 cycles) was re-run for seed 7.
-- Wait-state test (`sim/tb_wait_check.v`, stall wrapper in `sim/test_wrappers/`, not `rtl/`): 39 words checked against `expect_arith_add_0.txt`. Inputs come from `python3 sim/gen_families.py`. Baseline (`vvp tb_wait_check +stall=0`, seed 42): 1,089 cycles, 0 errors. Stalled (`vvp tb_wait_check +stall=1 +seed=1344985883`): 1,219 cycles, 377 stall cycles, 0 errors. Both pass. Wait-state sweep re-run 2026-11-29 (`sim/sweep_wait.sh`, wrapper `test_wrappers/soc_stall.v`): seeds 1–100 with stalls, 100/100 PASS (each with stall cycles > 0), plus a no-stall baseline row (seed 1), PASS; per-run results in `sim/build_wait/results.csv`. The 1,089- and 1,219-cycle runs above used a different wrapper, `test_wrappers/soc_mini_stall_variant.v`, so they are not rows of this sweep. The stall wrapper is a test-only copy of `soc_mini` and is not part of the RTL.
+- Wait-state test (`sim/tb_wait_check.v`, stall wrapper in `sim/test_wrappers/`, not `rtl/`): 39 words checked against `expect_arith_add_0.txt`. Inputs come from `python3 sim/gen_families.py`. Single runs: `vvp tb_wait_check +stall=0` (seed 42) gave 1,089 cycles, 0 errors; `vvp tb_wait_check +stall=1 +seed=1344985883` gave 1,219 cycles, 377 stall cycles, 0 errors. Both pass. These two runs used a different wrapper, `test_wrappers/soc_mini_stall_variant.v`, so they are not rows of the sweep below.
+- Wait-state sweep re-run 2026-11-29 (`sim/sweep_wait.sh`, wrapper `test_wrappers/soc_stall.v`): seeds 1–100 with stalls, 100/100 PASS, stall cycles 319–422 per run. Summary: `sim/wait_sweep_summary.log`; per-run results: `sim/build_wait/results.csv`. The script also records one no-stall check (`+stall=0 +seed=1`) as `0,0,PASS,0` in the CSV; it only confirms that the testbench printed PASSED and does not record a cycle count. The stall wrapper is a test-only copy of `soc_mini` and is not part of the RTL.
 
 - ISA: (1) 30 family programs via `bash sim/run_families.sh` (871 checks, 0 wrong; saved output in `sim/isa_families_run.log`); (2) 13 ISA chunks from `sim/gen_isa_split.py`, run by `sim/run_isa_chunks.sh` (1,045 checks, 0 wrong; saved output in `sim/isa_chunks_run.log`). The two sets are not summed.
 
@@ -53,7 +54,7 @@ Cycle ratios from these measurements (whole-program, includes CPU copying A, B, 
 
 ## Not done
 - No hardware run. `constraints/ulx3s_systolic.lpf`, `constraints/pin_map.csv`, and `constraints/soc_fit.lpf` are reference material; pin mapping is not verified against a board.
-- Wait-state test covers seeds 42 and 7 only for the single runs; the 100-seed sweep is separate (see above).
+- Wait-state single runs cover seeds 42 and 7 only; the 100-seed stall sweep is separate (see above).
 - The array is 4x4 only; it is not parameterized.
 - The wrapper does not detect host data errors or short/long reads (by design; see spec).
 
